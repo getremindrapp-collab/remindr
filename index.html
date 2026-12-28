@@ -28,11 +28,10 @@
   button, summary { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   svg { display: block; flex: none; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .i { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  h1, h2, .ttl { font-weight: 900; font-stretch: 151%; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
-  h1 { font-size: clamp(2.875rem, 13.6vw, 6.25rem); }
+  h1, h2 { font-weight: 900; font-stretch: 151%; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
+  h1 { font-size: clamp(2.875rem, 13.6vw, 11.5rem); }
   h2 { font-size: clamp(2.375rem, 10.6vw, 5rem); }
   h3, .head { font-weight: 640; font-stretch: 125%; font-size: 1em; line-height: 1.35; letter-spacing: -.01em; }
   .cap { font-size: .875rem; line-height: 1.35; letter-spacing: .002em; color: var(--soft); }
@@ -65,43 +64,7 @@
   @keyframes draw { from { stroke-dashoffset: 24; } }
 
   /* ---------- hero ---------- */
-  .hero { padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
-  .pitch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: center; }
-  .try { display: grid; gap: .625rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 16px; border-radius: 22px; background: var(--card); font-weight: 560; font-size: 1rem; line-height: 1.2; text-align: start; transition: transform .26s var(--ease), background-color .18s, color .18s; }
-  .chip:active { transform: scale(.96); transition-duration: .08s; }
-  .chip[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-
-  .phone { width: min(356px, 100%); height: 680px; margin-inline: auto; padding: 9px; border-radius: 50px; background: #000; box-shadow: 0 30px 80px rgb(17 18 23 / .35); font-size: 16px; line-height: 23px; cursor: pointer; -webkit-user-select: none; user-select: none; }
-  .screen { position: relative; height: 100%; border-radius: 41px; overflow: hidden; background: var(--paper); isolation: isolate; }
-  .status { display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 0; font-size: 14px; font-weight: 560; line-height: 18px; }
-  .cam { position: absolute; left: 50%; top: 11px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #000; }
-  .pg { padding: 22px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .pg .ttl { font-size: 29px; line-height: 34px; letter-spacing: -.03em; }
-  .ask { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 4px 0 16px; border-radius: 18px; background: var(--card); }
-  .ask > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ask b { width: 40px; height: 44px; display: grid; place-items: center; }
-  .ask b + b { margin-left: -10px; }
-  .heard { min-height: 136px; align-content: center; display: grid; }
-  .wave i { display: inline-block; font-style: normal; transform-origin: 50% 82%; animation: wave .62s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.17s); }
-  .wave span { white-space: nowrap; }
-  @keyframes wave { from { transform: scaleY(.72); } to { transform: scaleY(1.16); } } /* a letter stands taller where the sound is */
-  .hits { display: grid; gap: 12px; }
-  .hits h3 { font-weight: 820; font-stretch: 151%; font-size: 18px; line-height: 24px; letter-spacing: -.024em; }
-  .rise { animation: rise .38s calc(var(--n) * 45ms) var(--ease) backwards; }
-  @keyframes rise { from { transform: translateY(28px); opacity: 0; } }
-  .save { display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 8px 14px 8px 8px; border-radius: 22px; background: var(--card); }
-  .save svg { width: 64px; height: 64px; border-radius: 16px; }
-  .save .tx { display: grid; gap: 3px; }
-  .fab { position: absolute; right: 16px; bottom: 104px; height: 56px; padding: 0 20px 0 16px; border-radius: 18px; display: flex; align-items: center; gap: 9px; background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 4px 12px rgb(0 0 0 / .24); }
-  .nav { position: absolute; left: 12px; right: 12px; bottom: 18px; height: 70px; padding: 5px; border-radius: 999px; display: flex; font: 600 11px/14px "Roboto Flex", system-ui; font-stretch: 100%; letter-spacing: -.03em;
-    background: linear-gradient(rgb(255 255 255 / .62), rgb(255 255 255 / .54)); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
-    box-shadow: inset 0 0 14px rgb(255 255 255 / .5), inset 0 -7px 12px -8px rgb(17 18 23 / .2), 0 0 0 .5px rgb(17 18 23 / .2), 0 10px 30px rgb(17 18 23 / .24); }
-  .nav span { flex: 1; display: grid; justify-items: center; align-content: center; gap: 3px; border-radius: 30px; }
-  .nav svg { width: 24px; height: 24px; stroke-width: 2; }
-  .nav .on { background: rgb(76 88 220 / .24); }
-  .nav .on svg { stroke-width: 3.2; }
+  .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 3vw, 2rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 2.6vw, 2.25rem); }
 
   /* ---------- save ---------- */
   .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -145,7 +108,10 @@
   summary:focus-visible { outline-offset: -4px; border-radius: var(--r3); }
   summary svg { transition: transform .18s; }
   details[open] summary svg { transform: rotate(90deg); }
-  details p { padding: 0 22px 22px; max-width: 38em; color: var(--soft); }
+  details > :not(summary) { margin: 0 22px; padding-bottom: 14px; max-width: 38em; color: var(--soft); }
+  details > :last-child { padding-bottom: 22px; }
+  details ol { padding-left: 1.4em; } details li + li { margin-top: 6px; } li::marker { font-weight: 640; }
+  details .link { text-align: start; }
 
   .last { overflow-x: clip; }
   .last .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
@@ -153,29 +119,33 @@
   footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); font-size: 1rem; }
   footer button { min-height: 44px; }
 
-  dialog { margin: auto; width: min(27rem, calc(100% - 16px)); padding: 26px 22px 22px; border: 0; border-radius: var(--r4); background: var(--paper); color: inherit; box-shadow: 0 0 0 1px var(--line); }
+  dialog { margin: auto; width: min(36rem, calc(100% - 16px)); max-height: calc(100dvh - 24px); padding: 26px 16px 0; border: 0; border-radius: var(--r4); background: var(--paper); color: inherit; box-shadow: 0 0 0 1px var(--line); overflow-y: auto; overscroll-behavior: contain; }
   dialog::backdrop { background: rgb(17 18 23 / .38); }
   dialog[open] { animation: rise .3s var(--ease); }
-  dialog h2 { font-size: 1.5625rem; letter-spacing: -.018em; }
-  dialog p { margin-top: .875rem; font-size: 1.0625rem; line-height: 1.45; }
-  dialog .btn { width: 100%; margin-top: 1.375rem; }
+  @keyframes rise { from { transform: translateY(28px); opacity: 0; } }
+  dialog h2 { font-size: 1.8125rem; letter-spacing: -.03em; outline: 0; }
+  dialog > p { margin-top: .5rem; }
+  dialog > :is(h2, p, h3) { padding-inline: 6px; }
+  dialog h3 { margin: 1.75rem 0 .75rem; font-weight: 820; font-stretch: 140%; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.024em; }
+  dialog section { padding: 20px 18px; border-radius: var(--r3); background: var(--card); }
+  dialog h4 { font-weight: 700; font-stretch: 125%; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.01em; }
+  dialog ul { padding-left: 1.15em; font-size: 1.0625rem; line-height: 1.45; }
+  dialog h4 + ul { margin-top: 8px; } dialog ul + h4 { margin-top: 20px; } dialog li + li { margin-top: 7px; }
+  dialog form { position: sticky; bottom: 0; margin-top: 12px; padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgb(168 178 255 / 0), var(--paper) 14px); }
+  dialog .btn { width: 100%; }
 
   @media (hover: hover) and (pointer: fine) {
-    .chip:not([aria-pressed=true]):hover, summary:hover { background: var(--press); }
+    summary:hover { background: var(--press); }
   }
   @media (max-width: 359px) {
     .field { padding-left: 16px; } .btn { padding-inline: 1rem; }
   }
-  @media (max-width: 959px) { .phone { height: 590px; } }
   @media (min-width: 600px) and (max-width: 1159px) { .how { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1160px) { .how h3 { font-size: 1.25rem; } }
   @media (min-width: 700px) {
     .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 960px) {
-    .hero { grid-template-columns: minmax(0, 1fr) 356px; gap: 3rem; align-items: center; }
-    .pitch { gap: 1.75rem; }
-    h1 { font-size: clamp(4.5rem, 7.5vw, 6.25rem); }
     h2 { font-size: clamp(3.5rem, 5.6vw, 5rem); }
     .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
     .last .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
@@ -186,7 +156,6 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-property: color, background-color, box-shadow !important; }
   }
-  @media (prefers-reduced-transparency: reduce) { .nav { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 </style>
 </head>
 <body>
@@ -194,15 +163,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- icons: Lucide, as in the app -->
   <symbol id="mic" viewBox="0 0 24 24"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/></symbol>
-  <symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.340-4.340M3 11a8 8 0 1 0 16 0 8 8 0 1 0-16 0"/></symbol>
-  <symbol id="shot" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
   <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></symbol>
-  <symbol id="pages" viewBox="0 0 24 24"><path d="M21 9a2.400 2.400 0 0 0-.706-1.706l-3.588-3.588A2.400 2.400 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM15 3v5a1 1 0 0 0 1 1h5"/></symbol>
-  <symbol id="lists" viewBox="0 0 24 24"><path d="M7 2h10M5 6h14M5 10h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/></symbol>
-  <symbol id="bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .740-1.673C19.410 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
 
   <symbol id="share" viewBox="0 0 24 24"><path d="M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M8.590 13.510l6.830 3.980M15.410 6.510l-6.820 3.980"/></symbol>
   <defs><g id="hand" transform="rotate(-28) scale(3.3) translate(-8 -2)"><path fill="#fff" stroke="#111217" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820z"/><path fill="none" stroke="#111217" stroke-width="2" stroke-linecap="round" d="M10 9v2.500M14 10v1.500M18 11v.5"/></g></defs> <!-- its fingertip is at 0,0 -->
@@ -223,17 +184,6 @@
     <rect x="62" y="48" width="46" height="31" rx="3.500" fill="#111217"/><rect x="66" y="52" width="38" height="23" rx="1.500" fill="#a8b2ff"/><path d="M71 59h18M71 65h27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M81 79h8v6h8v3H73v-3h8z" fill="#111217"/>
     <path d="m52 96 26-2 5 10-28 3z" fill="#fff"/>
   </symbol>
-  <symbol id="p-bread" viewBox="0 0 120 120">
-    <rect width="120" height="120" fill="#cfe0ea"/><path d="M0 84h120v36H0z" fill="#fff"/><ellipse cx="60" cy="90" rx="49" ry="8" fill="#b7cbd8"/>
-    <path d="M14 74c0-24 20-38 46-38s46 14 46 38c0 10-8 16-20 16H34c-12 0-20-6-20-16z" fill="#b8692c"/><path d="M20 70c2-18 18-28 40-28s38 10 40 28c-10 7-70 7-80 0z" fill="#d98c45"/>
-    <path d="M36 49c4 8 4 16 1 24M56 44c5 9 5 19 1 30M77 46c5 8 6 17 3 27" fill="none" stroke="#ffe9c9" stroke-width="5" stroke-linecap="round"/>
-    <path d="M26 102h.1M44 108h.1M70 104h.1M92 109h.1M100 100h.1" stroke="#c9b08d" stroke-width="3" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="p-core" viewBox="0 0 120 120">
-    <rect width="120" height="120" fill="#ff8468"/><path d="M0 92h120v28H0z" fill="#d9573c"/>
-    <rect x="16" y="86" width="88" height="10" rx="5" fill="#ffd9cf"/><circle cx="101" cy="83" r="13" fill="#ffd9cf"/><circle cx="101" cy="83" r="6" fill="none" stroke="#d9573c" stroke-width="3"/>
-    <path d="M37 52c-5-24 39-24 34 0" fill="none" stroke="#111217" stroke-width="9" stroke-linecap="round"/><path d="M54 44c19 0 27 12 27 25 0 8-3 13-7 17H34c-4-4-7-9-7-17 0-13 8-25 27-25z" fill="#111217"/><path d="M37 66c1-6 4-10 9-12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.500" stroke-linecap="round"/>
-  </symbol>
   <symbol id="p-cabin" viewBox="0 0 120 120">
     <rect width="120" height="120" fill="#27477a"/><circle cx="92" cy="26" r="9" fill="#ffe9b0"/><path d="M0 62 26 40l22 16 28-24 44 34v20H0z" fill="#1b345d"/>
     <path d="M0 84h120v36H0z" fill="#3a669f"/><path d="M12 84 22 50l10 34zM100 84l9-30 11 30zM26 84l8-24 8 24z" fill="#102440"/>
@@ -245,7 +195,6 @@
 <div class="wrap">
   <header><img src="logo.png" width="64" height="64" alt=""><span class="word">Remindr</span></header>
   <main class="hero" id="top">
-    <div class="pitch">
       <h1>Saved it? Just ask.</h1>
       <p class="lead">Remindr keeps the links you save from Instagram, YouTube, Reddit and the rest of the web. Say what you remember, and it finds the one you mean.</p>
       <div class="join">
@@ -255,29 +204,6 @@
         </form>
         <p class="note" role="status">We’ll email you when it’s ready. <button type="button" class="link" data-privacy>Privacy</button></p>
       </div>
-      <div class="try" role="group" aria-labelledby="tl">
-        <h3 id="tl">Try asking</h3>
-        <div class="chips">
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#mic"/></svg><span>Show me the ramen recipe I saved</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#mic"/></svg><span>Find the green desk lamp</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#mic"/></svg><span>YouTube videos</span></button>
-        </div>
-      </div>
-    </div>
-    <div class="phone" id="phone" aria-hidden="true">
-      <div class="screen">
-        <span class="cam"></span>
-        <div class="status"><span>9:41</span><svg width="40" height="15" viewBox="0 0 62 16" fill="currentColor"><path d="M10 14.500 1.200 4.600a13 13 0 0 1 17.600 0z"/><path d="M39 2v12H26z"/><rect x="49" y="3" width="8" height="12" rx="1.800"/><rect x="51" y="1" width="4" height="2.600" rx=".8"/></svg></div>
-        <div class="pg">
-          <span class="ttl">Search</span>
-          <div class="ask"><svg class="i"><use href="#search"/></svg><span id="q" class="soft">Search your saves</span><b id="mics"><svg class="i"><use href="#mic"/></svg></b><b id="shots"><svg class="i"><use href="#shot"/></svg></b></div>
-          <div id="out"><p>Type a word from the title, your note or the app. You can also tap the microphone to say it.</p></div>
-        </div>
-        <span class="fab"><svg class="i"><use href="#plus"/></svg>Save</span>
-        <div class="nav"><span><svg class="i"><use href="#home"/></svg>Home</span><span><svg class="i"><use href="#pages"/></svg>Notes</span><span class="on"><svg class="i"><use href="#search"/></svg>Search</span><span><svg class="i"><use href="#lists"/></svg>Lists</span><span><svg class="i"><use href="#bell"/></svg>Reminders</span></div>
-      </div>
-    </div>
-    <p class="vh" role="status" id="told"></p>
   </main>
 </div>
 
@@ -350,7 +276,7 @@
     <div class="two">
       <div class="stack">
         <h2>It rings when it’s time.</h2>
-        <p class="lead">Pick a time for anything you save. Allow notifications and Remindr brings it back then, even when the app is closed.</p>
+        <p class="lead">Pick a time for anything you save. Allow notifications and the phone app brings it back then, even when it’s closed.</p>
       </div>
       <div class="what"><svg aria-hidden="true"><use href="#p-ramen"/></svg><div><p class="head">Ramen worth the wait</p><p>Saved from Instagram</p></div></div>
     </div>
@@ -370,12 +296,14 @@
 
 <section style="padding-top:0">
   <div class="wrap two">
-    <div><h2>It stays on your phone.</h2><p class="lead">Your notes, lists and reminders are never sent anywhere. There’s no account to make, no ads and no tracking in the app.</p></div>
+    <div><h2>It stays on your phone.</h2><p class="lead">Your notes, lists and reminders are never sent to us. There’s no account to make, no tracking and no ads, ever.</p></div>
     <div class="rows">
+      <details name="q"><summary>How will Remindr launch?<svg class="i" aria-hidden="true"><use href="#chevron"/></svg></summary><p>It isn’t out yet. We’re launching in this order:</p><ol><li>First, on our website.</li><li>Then on the Google Play Store, once enough people want it.</li><li>After that, on the App Store.</li></ol><p>Join the waitlist and we’ll email you when it starts. Every sign-up also shows us how many people want the app.</p></details>
+      <details name="q"><summary>Will there be ads?<svg class="i" aria-hidden="true"><use href="#chevron"/></svg></summary><p>No, never. Not even on the free version.</p></details>
+      <details name="q"><summary>What do you do with my email?<svg class="i" aria-hidden="true"><use href="#chevron"/></svg></summary><p>We save it to tell you when Remindr launches and to count how many people want it. We don’t sell it. <button type="button" class="link" data-privacy>See what we save, how and why</button></p></details>
       <details name="q"><summary>What can I save?<svg class="i" aria-hidden="true"><use href="#chevron"/></svg></summary><p>Any link. If an app has no Share button, copy the link, tap Save in Remindr and tap Paste link. Some apps, like Instagram, don’t say what a post is about. The link is still saved, and you can write your own title so it’s easy to find.</p></details>
       <details name="q"><summary>Can I search with a screenshot?<svg class="i" aria-hidden="true"><use href="#chevron"/></svg></summary><p>Yes. Remindr compares it with the pictures of your saves and reads the words in it. That happens on your phone, and the screenshot isn’t kept.</p></details>
       <details name="q"><summary>Does it keep my voice?<svg class="i" aria-hidden="true"><use href="#chevron"/></svg></summary><p>No. Your phone’s own speech service turns what you say into words, and it may use the internet to do that. Remindr only gets the words.</p></details>
-      <details name="q"><summary>When can I get it?<svg class="i" aria-hidden="true"><use href="#chevron"/></svg></summary><p>It isn’t out yet. Join the waitlist and we’ll email you when it’s ready to install.</p></details>
     </div>
   </div>
 </section>
@@ -396,10 +324,40 @@
 <footer class="wrap"><span>© 2026 Remindr</span><button type="button" class="link" data-privacy>Privacy</button></footer>
 
 <dialog id="privacy" aria-labelledby="pt">
-  <h2 id="pt">Your email</h2>
-  <p>When you join the waitlist we store your email address and the time you signed up. Nothing else.</p>
-  <p>We use it to tell you when Remindr is ready. We don’t sell it or share it for advertising.</p>
-  <p>It’s kept in a database hosted by Supabase that only the Remindr team can read. To be removed, reply to any email from us and we’ll delete it.</p>
+  <h2 id="pt" tabindex="-1" autofocus>Privacy</h2>
+  <p>What we save, how we save it and why.</p>
+
+  <h3>When you join the waitlist</h3>
+  <section>
+    <h4>What we save</h4>
+    <ul><li>Your email address.</li><li>The date and time you signed up.</li><li>Nothing else. We don’t ask for your name or phone number.</li></ul>
+    <h4>How we save it</h4>
+    <ul><li>It’s sent over a secure connection to our database, which is hosted by Supabase.</li><li>Only the Remindr team can read the list. Visitors to this page can’t.</li><li>We keep it until you ask us to remove it.</li></ul>
+    <h4>Why we save it</h4>
+    <ul><li>To email you when Remindr launches.</li><li>To count how many people want it, so we know when to bring it to the Google Play Store and the App Store.</li></ul>
+  </section>
+
+  <h3>When you use the app</h3>
+  <section>
+    <h4>What it saves</h4>
+    <ul><li>The links you save, with their titles and pictures.</li><li>Your notes, lists and reminders.</li></ul>
+    <h4>How it saves them</h4>
+    <ul><li>On your own device. There’s no Remindr account, and we can’t see what you save.</li><li>If you delete the app, they’re deleted too. You can make a copy first.</li></ul>
+    <h4>Why it saves them</h4>
+    <ul><li>So you can find them again, and be reminded at the time you pick.</li></ul>
+    <h4>What leaves your device</h4>
+    <ul><li>To get a title and picture, the app asks the website you saved from. That website can see your internet address.</li><li>When you search by voice, your phone’s speech service turns it into words. It may use the internet for that.</li><li>Screenshots you search with are read on your device and not kept.</li></ul>
+  </section>
+
+  <h3>What we never do</h3>
+  <section>
+    <ul><li>Show ads. Not even on the free version.</li><li>Sell your email or share it for advertising.</li><li>Track you. This page has no cookies and no tracking. The companies that host it can see your internet address, as with any website.</li></ul>
+  </section>
+
+  <h3>How to be removed</h3>
+  <section>
+    <ul><li>Reply to any email from us and we’ll delete your email from the list.</li></ul>
+  </section>
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
 
@@ -409,44 +367,8 @@
   const SUPABASE_KEY = "";
 
   const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- the phone: say it, and it's found ---------- */
-  const FOUND = [ // one list of saves for each chip, in order
-    [["ramen", "Ramen worth the wait", "Instagram, in Recipes"]],
-    [["desk", "Desk setup for focus", "X, in Design inspiration"]],
-    [["bread", "Sourdough starter guide", "YouTube, in Recipes"], ["core", "Ten-minute core workout", "YouTube, in Fitness"]],
-  ];
-  const chips = all(".chip"), out = $("out"), q = $("q");
-  const letters = (text) => { let i = 0; return text.split(" ").map((w) => `<span>${[...w].map((c) => `<i style="--i:${i++}">${c}</i>`).join("")}</span>`).join(" "); };
-  let turn = 0, now = -1;
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-
-  async function ask(n) {
-    const mine = ++turn, said = chips[n].textContent.trim(), hits = FOUND[n];
-    now = n;
-    chips.forEach((c, i) => c.setAttribute("aria-pressed", i === n));
-    const bar = (text, busy) => { q.textContent = text; $("shots").hidden = busy; $("mics").innerHTML = `<svg class="i"><use href="#${busy ? "close" : "mic"}"/></svg>`; };
-    if (!calm) {
-      bar("Search your saves", false);
-      const words = said.split(" ");
-      for (let k = 0; k <= words.length; k++) {
-        out.innerHTML = `<div class="heard"><span class="ttl wave">${letters(k ? words.slice(0, k).join(" ") : "Listening")}</span></div>`;
-        await wait(k === 0 ? 800 : k === words.length ? 750 : 190);
-        if (mine !== turn) return; // another question took over
-      }
-    }
-    bar(said, true);
-    out.innerHTML = `<div class="hits"><h3 class="rise" style="--n:0">${hits.length === 1 ? "1 result" : hits.length + " results"}</h3>${hits.map(([pic, title, from], i) => `<div class="save rise" style="--n:${i + 1}"><svg><use href="#p-${pic}"/></svg><div class="tx"><span class="head">${title}</span><span class="cap">${from}</span></div></div>`).join("")}</div>`;
-    return hits;
-  }
-  chips.forEach((c, i) => c.addEventListener("click", async () => { $("phone").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); const hits = await ask(i); if (hits) $("told").textContent = "Found " + hits.map((h) => `${h[1]}, ${h[2]}`).join(". "); }));
-  $("phone").addEventListener("click", () => ask((now + 1) % chips.length));
-
-  // Both play once, when they come into view
-  const seen = (el, run) => new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); run(); } }, { threshold: .35 }).observe(el);
-  seen($("phone"), () => setTimeout(() => { if (now < 0) ask(0); }, calm ? 0 : 500));
-  seen($("at"), () => $("at").classList.add("go"));
+  // The reminder rings once, when it comes into view
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); $("at").classList.add("go"); } }, { threshold: .35 }).observe($("at"));
 
   /* ---------- waitlist ---------- */
   async function join(email) {
@@ -482,7 +404,7 @@
 
   /* ---------- privacy ---------- */
   const privacy = $("privacy");
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-privacy]")) privacy.showModal(); else if (e.target === privacy) privacy.close(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-privacy]")) { privacy.showModal(); privacy.scrollTop = 0; } else if (e.target === privacy) privacy.close(); });
 </script>
 </body>
 </html>
