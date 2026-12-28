@@ -429,9 +429,8 @@
 </dialog>
 
 <script>
-  // Supabase project URL and publishable key. Safe in the browser: the database only lets it add an email (supabase/waitlist.sql).
-  const SUPABASE_URL = "https://yokefiicebybyjsjbpss.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_VKpFmQn-zHJU5kR_3JMQSg_pWy3sdjr";
+  // Adds an email to the waitlist. It holds no key and can’t read the list.
+  const JOIN_URL = "https://yokefiicebybyjsjbpss.supabase.co/functions/v1/join-waitlist";
 
   const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)];
   // The reminder rings once, when it comes into view
@@ -439,13 +438,11 @@
 
   /* ---------- waitlist ---------- */
   async function join(email) {
-    const r = await fetch(SUPABASE_URL + "/rest/v1/waitlist", {
-      method: "POST", headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    const r = await fetch(JOIN_URL, {
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email }), signal: AbortSignal.timeout(15000)
     });
-    if (r.ok) return;
-    const e = await r.json().catch(() => ({}));
-    if (e.code !== "23505") throw new Error(`Waitlist ${r.status}: ${e.message}`); // 23505 = already on the list, which is fine
+    if (!r.ok) throw new Error(`Waitlist ${r.status}`);
   }
   all(".join form").forEach((form) => form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -454,7 +451,6 @@
     const address = email.value.trim().toLowerCase();
     if (website.value) return; // only bots fill the hidden field
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)) return say("Enter a full email, like you@example.com.");
-    if (!SUPABASE_URL) return say("The waitlist isn’t connected yet.");
     button.disabled = true;
     try {
       await join(address);
