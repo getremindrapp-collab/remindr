@@ -3,7 +3,8 @@ create table public.waitlist (
   id bigint generated always as identity primary key,
   email text not null unique
     check (email = lower(email) and length(email) <= 254 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]{2,}$'),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  in_resend_at timestamptz -- set once the email is on the Resend list
 );
 
 alter table public.waitlist enable row level security;

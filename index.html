@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#a8b2ff">
 <title>Remindr: find the things you save</title>
+<meta property="og:url" content="https://getremindrapp-collab.github.io/remindr/">
+<meta property="og:image" content="https://getremindrapp-collab.github.io/remindr/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Remindr. Saved it? Just ask.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Remindr keeps the links you save from Instagram, YouTube, Reddit and the rest of the web. Say what you remember and it finds the one you mean.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Remindr: find the things you save">
@@ -393,7 +399,7 @@
     <h4>What we save</h4>
     <ul><li>Your email address.</li><li>The date and time you signed up.</li><li>Nothing else. We don’t ask for your name or phone number.</li></ul>
     <h4>How we save it</h4>
-    <ul><li>It’s sent over a secure connection to our database, which is hosted by Supabase.</li><li>Only the Remindr team can read the list. Visitors to this page can’t.</li><li>We keep it until you ask us to remove it.</li></ul>
+    <ul><li>It’s sent over a secure connection to our database, which is hosted by Supabase.</li><li>We copy it to Resend, the service that sends our emails.</li><li>Only the Remindr team can read the list. Visitors to this page can’t.</li><li>We keep it until you ask us to remove it.</li></ul>
     <h4>Why we save it</h4>
     <ul><li>To email you when Remindr launches.</li><li>To count how many people want it, so we know when to bring it to the Google Play Store and the App Store.</li></ul>
   </section>
@@ -424,8 +430,8 @@
 
 <script>
   // Supabase project URL and publishable key. Safe in the browser: the database only lets it add an email (supabase/waitlist.sql).
-  const SUPABASE_URL = "";
-  const SUPABASE_KEY = "";
+  const SUPABASE_URL = "https://yokefiicebybyjsjbpss.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_VKpFmQn-zHJU5kR_3JMQSg_pWy3sdjr";
 
   const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)];
   // The reminder rings once, when it comes into view
