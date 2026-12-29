@@ -46,7 +46,7 @@
   .wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--side); }
   section { padding-block: clamp(4.5rem, 11vw, 9rem); }
   header { padding-top: calc(.75rem + env(safe-area-inset-top, 0px)); display: flex; align-items: center; }
-  header img { margin: 0 -4px 0 -14px; } /* the logo is the page's own lilac, so its edge is trimmed to line the R up */
+  header img { width: 44px; height: 44px; border-radius: 12px; margin-right: 12px; }
   .word { font-weight: 900; font-stretch: 151%; font-size: 1.625rem; line-height: 1.2; letter-spacing: -.03em; }
 
   /* ---------- sign up ---------- */
@@ -121,7 +121,7 @@
 
   .last { overflow-x: clip; }
   .last .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .last img { width: 13rem; height: auto; margin: -2.875rem 0 -3.25rem -2.875rem; }
+  .last img { width: 7.5rem; height: auto; border-radius: 22%; margin-bottom: 1.5rem; }
   footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); font-size: 1rem; }
   footer button { min-height: 44px; }
 
@@ -155,7 +155,7 @@
     h2 { font-size: clamp(3.5rem, 5.6vw, 5rem); }
     .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
     .last .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-    .last img { --w: clamp(24rem, 42vw, 36rem); grid-area: 1 / 2 / 3; width: var(--w); margin: -6rem calc(var(--w) * -.223) -6rem -4rem; }
+    .last img { grid-area: 1 / 2 / 3; width: clamp(14rem, 24vw, 20rem); margin: 0; justify-self: center; align-self: center; }
     .last h2 { align-self: end; } .last .join { align-self: start; width: 31rem; max-width: 100%; }
     .ring .two { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; }
   }
